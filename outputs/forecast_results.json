@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "source": "NASA GISTEMP v4 (1880–2025)",
+    "baseline": "1951–1980",
+    "validation_method": "Rolling-Origin 2 bước (Test 2016–2025)"
+  },
+  "models": [
+    {
+      "name": "Random Forest",
+      "mae": 0.175,
+      "rmse": 0.216,
+      "pred_2026": 1.14,
+      "pred_2027": 1.14,
+      "color": "#e11d48"
+    }
+  ]
+}

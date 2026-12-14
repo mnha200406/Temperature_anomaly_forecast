@@ -5,6 +5,9 @@ import numpy as np
 import pandas as pd
 from sklearn.base import clone
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
 # TODO (Thành viên 1 & 2): Import thuật toán của bạn tại đây
 # from sklearn.linear_model import LinearRegression, Ridge
 # from sklearn.pipeline import Pipeline
@@ -120,15 +123,23 @@ def build_random_forest() -> RandomForestRegressor:
 # ==============================================================================
 # 4. KHUNG SƠ BỘ CHO 2 THÀNH VIÊN CÒN LẠI (CHỈ CẦN ĐIỀN CODE VÀO ĐÂY)
 # ==============================================================================
-def build_linear_regression():
-    """
-    [DÀNH CHO THÀNH VIÊN PHỤ TRÁCH LINEAR REGRESSION]
-    Hướng dẫn:
-      1. Import Pipeline, StandardScaler, LinearRegression ở đầu file.
-      2. Thay dòng `return None` bằng:
-         return Pipeline([("scaler", StandardScaler()), ("model", LinearRegression())])
-    """
-    return None
+def build_linear_regression() -> Pipeline:
+    """Khởi tạo và đánh giá Linear Regression (kèm StandardScaler) trên tập Validation (2006–2015)."""
+    print("[Linear Regression] Đang đánh giá mô hình trên tập Validation (2006–2015)...")
+
+    model = Pipeline([
+        ("scaler", StandardScaler()),
+        ("model", LinearRegression()),
+    ])
+    val_mae, val_rmse = evaluate_rolling_origin(model, 2006, 2015)
+
+    print(f"  -> scaler=StandardScaler | fit_intercept=True | Val MAE={val_mae:.4f} | Val RMSE={val_rmse:.4f}")
+    print(f"  => Chốt Linear Regression (Val RMSE={val_rmse:.4f})\n")
+
+    return Pipeline([
+        ("scaler", StandardScaler()),
+        ("model", LinearRegression()),
+    ])
 
 
 def build_ridge_regression():

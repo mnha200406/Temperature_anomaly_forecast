@@ -8,6 +8,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LinearRegression
+from ridge_regression import RidgeRegression
 # TODO (Thành viên 1 & 2): Import thuật toán của bạn tại đây
 # from sklearn.linear_model import LinearRegression, Ridge
 # from sklearn.pipeline import Pipeline
@@ -151,7 +152,40 @@ def build_ridge_regression():
       3. Thay dòng `return None` bằng:
          return Pipeline([("scaler", StandardScaler()), ("model", Ridge(alpha=best_alpha))])
     """
-    return None
+    print("[Ridge Regression] Dang tinh chinh alpha tren Validation (2006-2015)...")
+
+    # Cac gia tri alpha thu nghiem
+    alphas = [0.01, 0.1, 1.0, 5.0, 10.0, 20.0]
+
+    best_alpha = None
+    best_rmse = float("inf")
+
+    # Thu tung gia tri alpha
+    for alpha in alphas:
+
+        candidate = RidgeRegression(alpha=alpha)
+
+        val_mae, val_rmse = evaluate_rolling_origin(
+            candidate, 2006, 2015
+        )
+
+        print(
+            f"  -> alpha={alpha:<5} | "
+            f"Val MAE={val_mae:.4f} | "
+            f"Val RMSE={val_rmse:.4f}"
+        )
+
+        # Chon alpha co RMSE nho nhat
+        if val_rmse < best_rmse:
+            best_rmse = val_rmse
+            best_alpha = alpha
+
+    print(
+        f"  => Chot Ridge Regression: "
+        f"alpha={best_alpha} (Val RMSE={best_rmse:.4f})\n"
+    )
+
+    return RidgeRegression(alpha=best_alpha)
 
 
 # ==============================================================================
